@@ -66,7 +66,7 @@ Response Sample：
   ]
 }
 ```
-<span style="float:right">[**TOP**](##SMS-SDK)</span>
+<span style="float:right">[**TOP**](#sms-sdk)</span>
 
 
 ### Get Report
@@ -133,7 +133,7 @@ Response Sample：
   ]
 }
 ```
-<span style="float:right">[**TOP**](##SMS-SDK)</span>
+<span style="float:right">[**TOP**](#sms-sdk)</span>
 
 ### Get SMS Report by Time Slot
 >Description: The protocol is used to get SMS report by time slot(Support the query of SMS records in the last 90 days, with the maximum query time interval of 31 days).
@@ -197,7 +197,7 @@ Response Sample：
   ]
 }
 ```
-<span style="float:right">[**TOP**](##SMS-SDK)</span>
+<span style="float:right">[**TOP**](#sms-sdk)</span>
 
 ### Batch Sending Multi Content SMS
 >Description: Batch sending multi content SMS
@@ -277,7 +277,7 @@ Response Sample：
     ]
 }
 ```
-<span style="float:right">[**TOP**](##SMS-SDK)</span>
+<span style="float:right">[**TOP**](#sms-sdk)</span>
 
 
 ### Two-Way SMS Inquire
