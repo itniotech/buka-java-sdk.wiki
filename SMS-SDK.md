@@ -284,18 +284,18 @@ Response Sample：
 >Description:  Query the user specified interval reply message, the biggest query time interval for a month, the minimum starting time for the 2022-07-01 T00:00:00 + 08:00.
 
 ``` java
-          RecordMoDTO recordMoDTO = new RecordMoDTO();
-          recordMoDTO.setAppId("appId");
-          recordMoDTO.setCurrent(1L);
-          recordMoDTO.setSize(15L);
-          RecordMoInfoDTO recordMoInfoDTO = new RecordMoInfoDTO();
-          recordMoInfoDTO.setStrTime("satrtTime");
-          recordMoInfoDTO.setEndTime("endTime");
-          recordMoDTO.setParams(recordMoInfoDTO);
-          String result = smsSdkClient.recordMo(recordMoDTO,apiUrl);
+RecordMoDTO recordMoDTO = new RecordMoDTO();
+recordMoDTO.setAppId("appId");
+recordMoDTO.setCurrent(1L);
+recordMoDTO.setSize(15L);
+RecordMoInfoDTO recordMoInfoDTO = new RecordMoInfoDTO();
+recordMoInfoDTO.setStrTime("satrtTime");
+recordMoInfoDTO.setEndTime("endTime");
+recordMoDTO.setParams(recordMoInfoDTO);
+String result = smsSdkClient.recordMo(recordMoDTO,apiUrl);
 ```
 
-Request Parameters Description:  BatchSendContentSmsDTO
+Request Parameters Description:  RecordMoDTO
 | parameters|    Description|Required| type|
 | :-------- | :--------:| :--: |:--: |
 | appId| App ID (SMS-SMS APP) |  Yes|String|
