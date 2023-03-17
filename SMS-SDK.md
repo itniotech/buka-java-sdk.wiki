@@ -1,7 +1,7 @@
 # SMS-SDK
 
 [TOC]
-
+## SMS-SDK
 > SMS-SDK Provide SMS module related methods
 > Instantiate the key and secret obtained by the client using the platform
 ``` java
