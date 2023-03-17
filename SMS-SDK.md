@@ -1,4 +1,4 @@
-# SMS-SDK
+# INSTRUCTIONS FOR USE
 [TOC]
 
 > SMS-SDK Provide SMS module related methods
