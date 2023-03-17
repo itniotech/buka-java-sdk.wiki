@@ -369,6 +369,6 @@ Response Sample：
 }
 ```
 
-<span style="float:right">[**TOP**](##SMS-SDK)</span>
+<span style="float:right">[**TOP**](#SMS-SDK)</span>
 
 ---------------------------------
