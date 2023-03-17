@@ -1,4 +1,4 @@
-## [BUKA-JAVA-SDK](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis)
+## BUKA-JAVA-SDK
 
 * [ACCOUNT-SDK](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/ACCOUNT-SDK)
     * [Balance Query](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/ACCOUNT-SDK#balance-query)   
@@ -40,4 +40,7 @@
     * [Custom Flow Number Query](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/OTP-SDK#custom-flow-number-query)
     * [Send Routine OTP](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/OTP-SDK#send-routine-otp)
     * [Backfill Rate Callback](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/OTP-SDK#backfill-rate-callback) 
-    
+* [EMAIL-SDK](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/EMAIL-SDK)
+    * [Send Email](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/EMAIL-SDK#send-email)
+    * [Batch Send Email](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/EMAIL-SDK#batch-send-email)    
+    * [Sending Results](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/EMAIL-SDK#sending-results)           
