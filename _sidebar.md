@@ -15,7 +15,7 @@
     * [Upload Audio File](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/VOICE-SDK#upload-audio-file)
     * [Inquire Audio File](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/VOICE-SDK#inquire-audio-gile)
     * [Send Audio Group Call](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/VOICE-SDK#send-audio-group-call)
-    * [Send Audio Verification Code](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/VOICE-SDK##send-audio-verification-code)
+    * [Send Audio Verification Code](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/VOICE-SDK#send-audio-verification-code)
     * [Invoke Phone](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/VOICE-SDK#invoke-phone)
     * [Inquire Single Phone Record](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/VOICE-SDK#inquire-single-phone-record)
     * [Inquire Phone Records By Batch](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/VOICE-SDK#inquire-phone-records-by-batch)
