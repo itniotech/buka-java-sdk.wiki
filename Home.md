@@ -17,9 +17,6 @@ you can find our SDK here, if you use the general pom.xml
     <version>1.0.0</version>
 </dependency>
 ```
-
-[TOC]
-
 ## [ACCOUNT-SDK](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/ACCOUNT-SDK)
 ## [SMS-SDK](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/SMS-SDK)
 ## [VOICE-SDK](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/VOICE-SDK)
