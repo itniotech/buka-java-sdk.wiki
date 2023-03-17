@@ -66,7 +66,7 @@ Response Sample：
   ]
 }
 ```
-<span style="float:right">[**TOP**](#buka-java-sdk-instructions-for-use)</span>
+<span style="float:right">[**TOP**](##SMS-SDK)</span>
 
 
 ### Get Report
@@ -133,7 +133,7 @@ Response Sample：
   ]
 }
 ```
-<span style="float:right">[**TOP**](#buka-java-sdk-instructions-for-use)</span>
+<span style="float:right">[**TOP**](##SMS-SDK)</span>
 
 ### Get SMS Report by Time Slot
 >Description: The protocol is used to get SMS report by time slot(Support the query of SMS records in the last 90 days, with the maximum query time interval of 31 days).
@@ -197,23 +197,23 @@ Response Sample：
   ]
 }
 ```
-<span style="float:right">[**TOP**](#buka-java-sdk-instructions-for-use)</span>
+<span style="float:right">[**TOP**](##SMS-SDK)</span>
 
 ### Batch Sending Multi Content SMS
 >Description: Batch sending multi content SMS
 
 ``` java
-          BatchSendContentSmsDTO batchSendContentSmsDTO = new BatchSendContentSmsDTO();
-          batchSendContentSmsDTO.setAppId("123");
-          List<ContentSmsDTO> contentSmsDTOList = new ArrayList<>();
-          ContentSmsDTO contentSmsDTO = new ContentSmsDTO();
-          contentSmsDTO.setContent("test123");
-          contentSmsDTO.setNumbers("123,456");
-          contentSmsDTO.setOrderId("1");
-          contentSmsDTO.setSenderId("123");
-          contentSmsDTOList.add(contentSmsDTO);
-          batchSendContentSmsDTO.setArray(contentSmsDTOList);
-          String result =  smsSdkClient.batchSendSms(batchSendContentSmsDTO,apiUrl);
+BatchSendContentSmsDTO batchSendContentSmsDTO = new BatchSendContentSmsDTO();
+batchSendContentSmsDTO.setAppId("123");
+List<ContentSmsDTO> contentSmsDTOList = new ArrayList<>();
+ContentSmsDTO contentSmsDTO = new ContentSmsDTO();
+contentSmsDTO.setContent("test123");
+contentSmsDTO.setNumbers("123,456");
+contentSmsDTO.setOrderId("1");
+contentSmsDTO.setSenderId("123");
+contentSmsDTOList.add(contentSmsDTO);
+batchSendContentSmsDTO.setArray(contentSmsDTOList);
+String result =  smsSdkClient.batchSendSms(batchSendContentSmsDTO,apiUrl);
 ```
 
 Request Parameters Description:  BatchSendContentSmsDTO
@@ -277,7 +277,7 @@ Response Sample：
     ]
 }
 ```
-<span style="float:right">[**TOP**](#buka-java-sdk-instructions-for-use)</span>
+<span style="float:right">[**TOP**](##SMS-SDK)</span>
 
 
 ### Two-Way SMS Inquire
@@ -369,6 +369,6 @@ Response Sample：
 }
 ```
 
-<span style="float:right">[**TOP**](#buka-java-sdk-instructions-for-use)</span>
+<span style="float:right">[**TOP**](##SMS-SDK)</span>
 
 ---------------------------------
