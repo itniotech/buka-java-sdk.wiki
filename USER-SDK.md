@@ -1,12 +1,17 @@
+[TOC]
+
+## ACCOUNT-SDK
+
 > USER-SDK provides user balance and other related functions
 > Instantiate the key and secret obtained by the client using the platform
 ``` java
 ApiData apiData = new ApiData("youKey","youSecret");
-UserSdkClient userSdkClient = UserSdkClient.getInstance(apiData);
+AccountSdkClient accountSdkClient = AccountSdkClient.getInstance(apiData);
 ```
-### Get user balance
+### Balance Query
+>Description: The protocol is used to get account balance
 ``` java
-String result = userSdkClient.getbalanceV3(apiUrl);
+String result = accountSdkClient.getbalanceV3(apiUrl);
 ```
 Request Parameters Description:  apiUrl
 | parameters|    Description|Required| type|
@@ -35,3 +40,6 @@ Response Sample：
 }
 ```
 
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<span style="float:right">[**TOP**](#buka-java-sdk-instructions-for-use)</span>
