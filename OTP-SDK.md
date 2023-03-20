@@ -2,6 +2,7 @@
 ## OTP-SDK
 
 > opt-related functional modules
+
 > Instantiate the key and secret obtained by the client using the platform
 ``` java
 ApiData apiData = new ApiData("key","secret");
