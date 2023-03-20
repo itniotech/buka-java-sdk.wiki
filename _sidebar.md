@@ -46,9 +46,18 @@
     * [Sending Results](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/EMAIL-SDK#sending-results)   
        
 * [AIVOICE-SDK](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/AIVOICE-SDK)
-    * [Send](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/AIVOICE-SDK#email)
-    * [Send](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/AIVOICE-SDK#email)
-    * [Send](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/AIVOICE-SDK#email)
-    * [Send](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/AIVOICE-SDK#email)
+    * [Query Script List](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/AIVOICE-SDK#query-script-list)
+    * [Query the List of Available Outbound Lines](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/AIVOICE-SDK#query-the-list-of-available-outbound-lines)
+    * [Create AI Outbound Task](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/AIVOICE-SDK#create-ai-outbound-task)
+    * [Query Task Variable](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/AIVOICE-SDK#query-task-variable)
+    * [Import Customers to Task](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/AIVOICE-SDK#import-customers-to-task)
+    * [Open Task](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/AIVOICE-SDK#open-task)
+    * [Modify AI Outbound Task](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/AIVOICE-SDK#modify-ai-outbound-task)
+    * [Pause Task](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/AIVOICE-SDK#pause-task)
+    * [Delete Task](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/AIVOICE-SDK#delete-task)
+    * [Query Task List](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/AIVOICE-SDK#query-task-list)
+    * [Get the Unfinished Task Phone Number](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/AIVOICE-SDK#get-the-unfinished-task-phone-number)
+    * [Delete Uncalled Numbers From a Task](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/AIVOICE-SDK#delete-uncalled-numbers-from-a-task)
+    * [Query Call Records in Time Period](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/AIVOICE-SDK#query-call-records-in-time-period)
 
      
