@@ -2,6 +2,7 @@
 ## EMAIL-SDK
 
 > EMAIL-SDK provides mail-related functional
+
 > Instantiate the key and secret obtained by the client using the platform
 ``` java
 ApiData apiData = new ApiData("youKey","youSecret");
