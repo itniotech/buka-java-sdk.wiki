@@ -43,4 +43,12 @@
 * [EMAIL-SDK](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/EMAIL-SDK)
     * [Send Email](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/EMAIL-SDK#send-email)
     * [Batch Send Email](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/EMAIL-SDK#batch-send-email)    
-    * [Sending Results](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/EMAIL-SDK#sending-results)           
+    * [Sending Results](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/EMAIL-SDK#sending-results)   
+       
+* [AIVOICE-SDK](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/AIVOICE-SDK)
+    * [Send](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/AIVOICE-SDK#email)
+    * [Send](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/AIVOICE-SDK#email)
+    * [Send](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/AIVOICE-SDK#email)
+    * [Send](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/AIVOICE-SDK#email)
+
+     
