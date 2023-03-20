@@ -6,7 +6,7 @@
 > Instantiate the key and secret obtained by the client using the platform
 ``` java
 ApiData apiData = new ApiData("youKey","youSecret");
-AccountSdkClient accountSdkClient = AccountSdkClient.getInstance(apiData);
+AccountSdkClient accountSdkClient = AccountSdkClient.getInstance(apiData,apiUrl);
 ```
 ### Balance Query
 >Description: The protocol is used to get account balance
