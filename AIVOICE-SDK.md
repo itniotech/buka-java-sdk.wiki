@@ -508,8 +508,8 @@ Response Sample：
 <br/>
 
 
-### Pause Task
->Description: Pause task.
+### Delete Task
+>Description: Delete Task
 
 ``` java
 TaskBaseDTO taskBaseDTO = new TaskBaseDTO();
