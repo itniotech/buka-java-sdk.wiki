@@ -3,6 +3,7 @@
 ## ACCOUNT-SDK
 
 > ACCOUNT-SDK provides user balance and other related functions
+
 > Instantiate the key and secret obtained by the client using the platform
 ``` java
 ApiData apiData = new ApiData("youKey","youSecret");
