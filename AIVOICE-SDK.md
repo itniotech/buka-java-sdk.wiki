@@ -6,26 +6,22 @@
 
 > Instantiate the key and secret obtained by the client using the platform
 ``` java
-ApiData apiData = new ApiData("key","secret");
+ApiData apiData = new ApiData("key","secret","baseUrl");
 AiVoiceSdkClient aiVoiceSdkClient = AiVoiceSdkClient.getInstance(apiData);
 ```
+>Note: baseUrl is not a required parameter and is not passed by default. It is only required if the API address changes
+
 ### Query Script List
 >Description: Query Script List.
 
 ``` java
 String appId = "appId";
-String result = aiVoiceSdkClient.dialogFlowList(appId,apiUrl);
+String result = aiVoiceSdkClient.dialogFlowList(appId);
 ```
 Request Parameters Description:  
 | parameters|    Description|Required| type|
 | :-------- | :--------:| :--: |:--: |
 | appId|Application id|  Yes |String|
-
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -71,18 +67,12 @@ Response Sample：
 
 ``` java
 String appId = "appId";
-String result = aiVoiceSdkClient.channelList(appId,apiUrl);
+String result = aiVoiceSdkClient.channelList(appId);
 ```
 Request Parameters Description:  
 | parameters|    Description|Required| type|
 | :-------- | :--------:| :--: |:--: |
 | appId|Application id|  Yes |String|
-
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -155,7 +145,7 @@ outboundTaskDTO.setRedial(false);
 outboundTaskDTO.setRedialCondition(redialConditionList);
 outboundTaskDTO.setRedialInterval(1);
 outboundTaskDTO.setRedialTimes(3);
-String result = aiVoiceSdkClient.taskAdd(outboundTaskDTO,apiUrl);
+String result = aiVoiceSdkClient.taskAdd(outboundTaskDTO);
 ```
 Request Parameters Description:  OutboundTaskDTO
 | parameters|    Description|Required| type|
@@ -177,13 +167,6 @@ Request Parameters Description:  OutboundTaskDTO
 | redialCondition|Redial rules. This parameter is used to set automatic redial and specify automatic redial conditions. Only customers meeting this condition will perform automatic redial. Redial conditions can be divided into:( CALL_LOSS, "Call Loss Customer" ),( NO_ANSWER, "No Answer" ),( BUSY, "Busy Line" ),( REFUSED, "Rejected" ),( POWER_OFF, "Shutdown" ),( OUT_OF_SERVICE, "Shutdown" ),( CAN_NOT_CONNECT, "Cannot Connect" ),( FROM_PHONE_ERROR, "Caller Arrears" ),( SYSTEM_ERROR, "outbound call failed" ),( VACANT_NUMBER, "empty number" )For example: ["CALL_LOSS", "NO_ANSWER"]|No|Array|
 | redialInterval|Redial interval, in minutes, the maximum value is 1440|No|Int|
 | redialTimes|Redial times (1~3) interval|No|Int|
-
-
-
-Request Parameters Description:  apiUrl
-| parameters|Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -216,19 +199,13 @@ Response Sample：
 TaskBaseDTO queryVariableDTO = new TaskBaseDTO();
 queryVariableDTO.setAppId("appId");
 queryVariableDTO.setJobId(1L);
-String result = aiVoiceSdkClient.queryTaskVariable(queryVariableDTO,apiUrl);
+String result = aiVoiceSdkClient.queryTaskVariable(queryVariableDTO);
 ```
 Request Parameters Description:  
 | parameters|    Description|Required| type|
 | :-------- | :--------:| :--: |:--: |
 | appId|Application id|  Yes |String|
 | jobId|Task Id|  Yes |Long|
-
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -286,7 +263,7 @@ propertiesMap.put("Marital status","unmarried");
 customerPersonDTO.setProperties(propertiesMap);
 customerPersonDTOList.add(customerPersonDTO);
 importCustomerDTO.setCustomerPersons(customerPersonDTOList);
-String result = aiVoiceSdkClient.importCustomer(importCustomerDTO,apiUrl);
+String result = aiVoiceSdkClient.importCustomer(importCustomerDTO);
 ```
 Request Parameters Description:  ImportCustomerDTO 
 | parameters|    Description|Required| type|
@@ -299,11 +276,6 @@ Request Parameters Description:  ImportCustomerDTO
 | phoneNumber|Customer phone. if it is an encryption scenario, the encryption ID can be transmitted, and the length does not exceed 32 characters.Such as: 13000000001|Yes|String|| gender|Gender,MALE: male FEMALE: female, null value is passed, not null string|No|String|
 | gender|Gender,MALE: male FEMALE: female, null value is passed, not null string|No|String|
 | properties|User defined variables, you can add the caller's business information here, which will be completely returned during callback, This field is required if there are variables in scripts or SMS messages. It is not required and is invalid in other periods.Such as: { "Amount owed": "10.13", "Final repayment date": "October 3, 2018" }|  No|Map|
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -339,19 +311,13 @@ Response Sample：
 TaskBaseDTO taskBaseDTO = new TaskBaseDTO();
 taskBaseDTO.setAppId("appId");
 taskBaseDTO.setJobId(1L);
-String result = aiVoiceSdkClient.taskStart(taskBaseDTO,apiUrl);
+String result = aiVoiceSdkClient.taskStart(taskBaseDTO);
 ```
 Request Parameters Description:  ImportCustomerDTO 
 | parameters|    Description|Required| type|
 | :-------- | :--------:| :--: |:--: |
 | appId|Application id|  Yes |String|
 | jobId|Task Id|  Yes |Long|
-
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -413,7 +379,7 @@ outboundTaskDTO.setRedial(false);
 outboundTaskDTO.setRedialCondition(redialConditionList);
 outboundTaskDTO.setRedialInterval(1);
 outboundTaskDTO.setRedialTimes(3);
-String result = aiVoiceSdkClient.taskEdit(outboundTaskDTO,apiUrl);
+String result = aiVoiceSdkClient.taskEdit(outboundTaskDTO);
 ```
 Request Parameters Description:  OutboundTaskDTO
 | parameters|    Description|Required| type|
@@ -436,13 +402,6 @@ Request Parameters Description:  OutboundTaskDTO
 | redialCondition|Redial rules. This parameter is used to set automatic redial and specify automatic redial conditions. Only customers meeting this condition will perform automatic redial. Redial conditions can be divided into:( CALL_LOSS, "Call Loss Customer" ),( NO_ANSWER, "No Answer" ),( BUSY, "Busy Line" ),( REFUSED, "Rejected" ),( POWER_OFF, "Shutdown" ),( OUT_OF_SERVICE, "Shutdown" ),( CAN_NOT_CONNECT, "Cannot Connect" ),( FROM_PHONE_ERROR, "Caller Arrears" ),( SYSTEM_ERROR, "outbound call failed" ),( VACANT_NUMBER, "empty number" )For example: ["CALL_LOSS", "NO_ANSWER"]|No|Array|
 | redialInterval|Redial interval, in minutes, the maximum value is 1440|No|Int|
 | redialTimes|Redial times (1~3) interval|No|Int|
-
-
-
-Request Parameters Description:  apiUrl
-| parameters|Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -473,19 +432,13 @@ Response Sample：
 TaskBaseDTO taskBaseDTO = new TaskBaseDTO();
 taskBaseDTO.setAppId("appId");
 taskBaseDTO.setJobId(1L);
-String result = aiVoiceSdkClient.taskStop(taskBaseDTO,apiUrl);
+String result = aiVoiceSdkClient.taskStop(taskBaseDTO);
 ```
 Request Parameters Description:  TaskBaseDTO
 | parameters|    Description|Required| type|
 | :-------- | :--------:| :--: |:--: |
 | appId|Application id|  Yes |String|
 | jobId|Task Id|  Yes |Long|
-
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -516,19 +469,13 @@ Response Sample：
 TaskBaseDTO taskBaseDTO = new TaskBaseDTO();
 taskBaseDTO.setAppId("appId");
 taskBaseDTO.setJobId(1L);
-String result = aiVoiceSdkClient.taskDel(taskBaseDTO,apiUrl);
+String result = aiVoiceSdkClient.taskDel(taskBaseDTO);
 ```
 Request Parameters Description:  TaskBaseDTO
 | parameters|    Description|Required| type|
 | :-------- | :--------:| :--: |:--: |
 | appId|Application id|  Yes |String|
 | jobId|Task Id|  Yes |Long|
-
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -563,7 +510,7 @@ Map params = new HashMap<>();
 params.put("appId","appId");
 params.put("name","name");
 taskQueryDTO.setParams(params);
-String result = aiVoiceSdkClient.taskList(taskQueryDTO,apiUrl);
+String result = aiVoiceSdkClient.taskList(taskQueryDTO);
 ```
 Request Parameters Description:  TaskQueryDTO 
 | parameters|    Description|Required| type|
@@ -574,10 +521,6 @@ Request Parameters Description:  TaskQueryDTO
 | &nbsp;&nbsp;appId|Application id|  Yes |String|
 | &nbsp;&nbsp;name|Task name|  No |String|
 
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -661,11 +604,6 @@ Request Parameters Description:  TaskQueryDTO
 | &nbsp;&nbsp;appId|Application id|  Yes |String|
 | &nbsp;&nbsp;taskStatus|Task status: CAN_NOT_START(task can not start), CAN_START(task can start), IN_PROCESS(task is starting)|  No |String|
 
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
-
 
 Response parameter description:
 | parameters|    Description| type|
@@ -742,7 +680,7 @@ numberDTO.setPhoneNumber("12345678911");
 numberDTO.setName("test");
 numberDTOList.add(numberDTO);
 uncalledNumberDTO.setJobPhoneNumberList(numberDTOList);
-String result = aiVoiceSdkClient.delUncalledNumbers(uncalledNumberDTO,apiUrl);
+String result = aiVoiceSdkClient.delUncalledNumbers(uncalledNumberDTO);
 ```
 Request Parameters Description:  UncalledNumberDTO 
 | parameters|    Description|Required| type|
@@ -754,10 +692,6 @@ Request Parameters Description:  UncalledNumberDTO
 | &nbsp;&nbsp;phoneNumber|Phone name|  Yes |String|
 | &nbsp;&nbsp;name|Name|  No |String|
 
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -794,7 +728,7 @@ params.put("appId","appId");
 params.put("startTime","startTime");
 params.put("endTime","endTime");
 taskQueryDTO.setParams(params);
-String result = aiVoiceSdkClient.recordQuery(taskQueryDTO,apiUrl);
+String result = aiVoiceSdkClient.recordQuery(taskQueryDTO);
 ```
 Request Parameters Description:  TaskQueryDTO 
 | parameters|    Description|Required| type|
@@ -805,11 +739,6 @@ Request Parameters Description:  TaskQueryDTO
 | &nbsp;&nbsp;appId|Application id|  Yes |String|
 | &nbsp;&nbsp;startTime|Query start time, ISO8601 standard time format: 2022-01-01T00:00:00+08:00|  Yes |String|
 | &nbsp;&nbsp;endTime|Query start time, ISO8601 standard time format: 2022-01-31T00:00:00+08:00|  Yes |String|
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
