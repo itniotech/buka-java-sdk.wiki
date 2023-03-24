@@ -1,7 +1,7 @@
 [TOC]
 ## VOICE-SDK
 
-> USER-SDK voice-related functional modules
+> VOICE-SDK voice-related functional modules
 
 > Instantiate the key and secret obtained by the client using the platform
 ``` java
