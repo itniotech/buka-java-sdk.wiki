@@ -5,7 +5,7 @@
 
 > Instantiate the key and secret obtained by the client using the platform
 ``` java
-ApiData apiData = new ApiData("key","secret");
+ApiData apiData = new ApiData("key","secret","baseUrl");
 OtpSdkClient otpSdkClient = OtpSdkClient.getInstance(apiData);
 ```
 >Note: baseUrl is not a required parameter and is not passed by default. It is only required if the API address changes
