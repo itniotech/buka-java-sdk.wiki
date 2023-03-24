@@ -8,6 +8,8 @@
 ApiData apiData = new ApiData("key","secret");
 OtpSdkClient otpSdkClient = OtpSdkClient.getInstance(apiData);
 ```
+>Note: baseUrl is not a required parameter and is not passed by default. It is only required if the API address changes
+
 
 ### Add Verification Code Application
 >Description: Create the verification code application through the API.
@@ -27,7 +29,7 @@ periodPhoneSendLimit.put("period",1);
 periodPhoneSendLimit.put("limit",2);
 verificationCodeDTO.setPeriodPhoneSendLimit(periodPhoneSendLimit);
 verificationCodeDTO.setPeriodTotalSendLimit(periodTotalSendLimit);
-String result = otpSdkClient.appAdd(verificationCodeDTO,apiUrl);
+String result = otpSdkClient.appAdd(verificationCodeDTO);
 ```
 Request Parameters Description:  VerificationCodeDTO 
 | parameters|    Description|Required| type|
@@ -44,14 +46,6 @@ Request Parameters Description:  VerificationCodeDTO
 |  &nbsp;&nbsp;unit|Period unit: 1-day, 2-hour, 3-minute, 4-second, when enabled is on, this parameter becomes required|No|Int|
 |  &nbsp;&nbsp;period|The period is 1-90, when enabled is on, this parameter becomes required|No|Int|
 |  &nbsp;&nbsp;limit|The limit is 1-10 billion. When enabled is on, this parameter becomes required|No|Int|
-
-
-
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -125,7 +119,7 @@ periodPhoneSendLimit.put("period",1);
 periodPhoneSendLimit.put("limit",2);
 verificationCodeDTO.setPeriodPhoneSendLimit(periodPhoneSendLimit);
 verificationCodeDTO.setPeriodTotalSendLimit(periodTotalSendLimit);
-String result = otpSdkClient.appUpdate(verificationCodeDTO,apiUrl);
+String result = otpSdkClient.appUpdate(verificationCodeDTO);
 ```
 Request Parameters Description:  VerificationCodeDTO 
 | parameters|    Description|Required| type|
@@ -144,13 +138,6 @@ Request Parameters Description:  VerificationCodeDTO
 |  &nbsp;&nbsp;period|The period is 1-90, when enabled is on, this parameter becomes required|No|Int|
 |  &nbsp;&nbsp;limit|The limit is 1-10 billion. When enabled is on, this parameter becomes required|No|Int|
 
-
-
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -210,17 +197,12 @@ Response Sample：
 >Description: Obtain the application details of the specified verification code through the API.
 ``` java
 String appId = "appId";
-String result = otpSdkClient.appDetails(appId,apiUrl);
+String result = otpSdkClient.appDetails(appId);
 ```
 Request Parameters Description:  appId
 | parameters|    Description|Required| type|
 | :-------- | :--------:| :--: |:--: |
 | appId|Application id, return when adding| Yes|String|
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -290,7 +272,7 @@ templateDTO.setText("Template content, 1-256 characters, the template content mu
 templateDTO.setRepeatCnt(3);
 templateDTO.setSpeechRate(4);
 templateDTO.setSenderId("senderId");
-String result = otpSdkClient.templateAdd(templateDTO,apiUrl);
+String result = otpSdkClient.templateAdd(templateDTO);
 ```
 Request Parameters Description:  TemplateDTO 
 | parameters|    Description|Required| type|
@@ -306,10 +288,6 @@ Request Parameters Description:  TemplateDTO
 | repeatCnt|Play times [1, 10], and play 1 time by default| No|String|
 | senderId|Sender id| No|String|
 
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -388,11 +366,6 @@ Request Parameters Description:  TemplateDTO
 | repeatCnt|Play times [1, 10], and play 1 time by default| No|String|
 | senderId|Sender id| No|String|
 
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
-
 
 Response parameter description:
 | parameters|    Description| type|
@@ -443,13 +416,8 @@ Response Sample：
 >Description: Obtain all verification code templates under the current user.
 
 ``` java
-String result = otpSdkClient.templateList(apiUrl);
+String result = otpSdkClient.templateList();
 ```
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -504,17 +472,12 @@ Response Sample：
 
 ``` java
 int templateId = 123;
-String result = otpSdkClient.templateDetails(templateId,apiUrl);
+String result = otpSdkClient.templateDetails(templateId);
 ```
 Request Parameters Description:  templateId
 | parameters|    Description|Required| type|
 | :-------- | :--------:| :--: |:--: |
 | templateId|Template id |  Int|String|
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -574,7 +537,7 @@ verificationDTO.setAppId("appId");
 verificationDTO.setTo("to");
 verificationDTO.setFlowId(1);
 verificationDTO.setOrderId("2");
-String result = otpSdkClient.verificationSend(verificationDTO,apiUrl);
+String result = otpSdkClient.verificationSend(verificationDTO);
 ```
 Request Parameters Description:  VerificationDTO 
 | parameters|    Description|Required| type|
@@ -585,11 +548,6 @@ Request Parameters Description:  VerificationDTO
 | to|Receiving number, 10-14 digits composed of country code + mobile phone number form characters.|Yes|String|
 | channel|Channel type [sms, call], default sms| No|String|
 | orderId|The serial number of the third-party platform, which needs to be globally unique, 0-64 characters|  No|String|
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -628,7 +586,7 @@ Response Sample：
 VerificationResendDTO verificationResendDTO = new VerificationResendDTO();
 verificationResendDTO.setVerificationId("verificationId");
 verificationResendDTO.setChannel("channel");
-String result = otpSdkClient.verificationResend(verificationResendDTO,apiUrl);
+String result = otpSdkClient.verificationResend(verificationResendDTO);
 ```
 Request Parameters Description:  VerificationResendDTO 
 | parameters|    Description|Required| type|
@@ -636,11 +594,6 @@ Request Parameters Description:  VerificationResendDTO
 | verificationId|Message id|  Yes|String|
 | channel|Channel type [sms, call], default sms|  No|Int|
 
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -678,19 +631,13 @@ Response Sample：
 VerifyDTO verifyDTO = new VerifyDTO();
 verifyDTO.setVerificationId("verificationId");
 verifyDTO.setCode("code");
-String result = otpSdkClient.verificationVerify(verifyDTO,apiUrl);
+String result = otpSdkClient.verificationVerify(verifyDTO);
 ```
 Request Parameters Description:  VerifyDTO 
 | parameters|    Description|Required| type|
 | :-------- | :--------:| :--: |:--: |
 | verificationId|Message id|  Yes|String|
 | code|Verification code, 4-10 characters|  Yes|String|
-
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -729,17 +676,13 @@ Response Sample：
 
 ``` java
 String verificationId = "verificationId";
-String result = otpSdkClient.verificationRecord(verificationId,apiUrl);
+String result = otpSdkClient.verificationRecord(verificationId);
 ```
 Request Parameters Description:  verificationId
 | parameters|    Description|Required| type|
 | :-------- | :--------:| :--: |:--: |
 | verificationId|Message id|  Yes|String|
 
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -877,7 +820,7 @@ flowDTO1.setChannel("channel");
 flowDTO1.setWaitingTime(123456789);
 flowDTOList.add(flowDTO1);
 taskFlowDTO.setFlowDTOList(flowDTOList);
-String result = otpSdkClient.flowAdd(taskFlowDTO,apiUrl);
+String result = otpSdkClient.flowAdd(taskFlowDTO);
 ```
 Request Parameters Description:  TaskFlowDTO 
 | parameters|    Description|Required| type|
@@ -888,12 +831,6 @@ Request Parameters Description:  TaskFlowDTO
 | &nbsp;&nbsp;status|Status 1 send failure (send failure/report failure), 2 unchecked (including check failure)|Yes|Int|
 | &nbsp;&nbsp;channel|Channel type [sms, call]|Yes|String|
 | &nbsp;&nbsp;channelCut|Whether to switch the channel to send (0 switch 1 no switch)|No|Int|
-
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -960,7 +897,7 @@ flowDTO1.setChannel("channel");
 flowDTO1.setWaitingTime(123456789);
 flowDTOList.add(flowDTO1);
 taskFlowDTO.setFlowDTOList(flowDTOList);
-String result = otpSdkClient.flowUpdate(taskFlowDTO,apiUrl);
+String result = otpSdkClient.flowUpdate(taskFlowDTO);
 ```
 Request Parameters Description:  TaskFlowDTO 
 | parameters|    Description|Required| type|
@@ -972,12 +909,6 @@ Request Parameters Description:  TaskFlowDTO
 | &nbsp;&nbsp;status|Status 1 send failure (send failure/report failure), 2 unchecked (including check failure)|Yes|Int|
 | &nbsp;&nbsp;channel|Channel type [sms, call]|Yes|String|
 | &nbsp;&nbsp;channelCut|Whether to switch the channel to send (0 switch 1 no switch)|No|Int|
-
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -1025,17 +956,12 @@ Response Sample：
 
 ``` java
 String flowId = "flowId";
-String result = otpSdkClient.flowDetails(flowId,apiUrl);
+String result = otpSdkClient.flowDetails(flowId);
 ```
 Request Parameters Description:  flowId
 | parameters|    Description|Required| type|
 | :-------- | :--------:| :--: |:--: |
 | flowId|The Task Flow ID|  Yes|String|
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -1082,13 +1008,8 @@ Response Sample：
 >Description: Get all task streams under the current user.
 
 ``` java
-String result = otpSdkClient.flowList(apiUrl);
+String result = otpSdkClient.flowList();
 ```
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -1153,18 +1074,13 @@ Response Sample：
 VerificationOrderRecordDTO verificationOrderRecordDTO = new VerificationOrderRecordDTO();
 verificationOrderRecordDTO.setOrderId("orderId");
 verificationOrderRecordDTO.setAppId("appId");
-String result = otpSdkClient.verificationOrderRecord(verificationOrderRecordDTO,apiUrl);
+String result = otpSdkClient.verificationOrderRecord(verificationOrderRecordDTO);
 ```
 Request Parameters Description:  VerificationOrderRecordDTO 
 | parameters|    Description|Required| type|
 | :-------- | :--------:| :--: |:--: |
 | appId|Applicationid|  Yes|String|
 | orderId|Third-party stream number|Yes|String|
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 | parameters|    Description| type|
@@ -1276,7 +1192,7 @@ verificationSendRuleDTO.setChannel("channel");
 verificationSendRuleDTO.setFlowId(1);
 verificationSendRuleDTO.setTo("to");
 verificationSendRuleDTO.setTemplateId(1);
-String result = otpSdkClient.verificationSendRule(verificationSendRuleDTO,apiUrl);
+String result = otpSdkClient.verificationSendRule(verificationSendRuleDTO);
 ```
 Request Parameters Description:  VerificationSendRuleDTO
 | parameters|    Description|Required| type|
@@ -1289,10 +1205,6 @@ Request Parameters Description:  VerificationSendRuleDTO
 | channel|Channel type [sms, call], default sms|No|String|
 | orderId|The serial number of the third-party platform, which needs to be globally unique, 0-64 characters|No|String|
 
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -1335,7 +1247,7 @@ backfillRateDTO.setBackfillNumber("number");
 backfillRateDTO.setAppId("appId");
 backfillRateDTO.setMcc("mcc");
 backfillRateDTO.setCallbackTime("time");
-String result = otpSdkClient.backfillRate(backfillRateDTO,apiUrl);
+String result = otpSdkClient.backfillRate(backfillRateDTO);
 ```
 Request Parameters Description:  BackfillRateDTO 
 | parameters|    Description|Required| type|
@@ -1346,11 +1258,6 @@ Request Parameters Description:  BackfillRateDTO
 | backfillCardinalNumber|Backfill cardinal number|  No|String|
 | backfillNow|Backfill rate, between, at most two decimal places|  Yes|String|
 | callbackTime|Update time, ISO8601 standard time format (2023-02-01T00:00:00+08:00)|  Yes|String|
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
