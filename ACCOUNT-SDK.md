@@ -9,16 +9,13 @@
 ApiData apiData = new ApiData("youKey","youSecret","baseUrl");
 AccountSdkClient accountSdkClient = AccountSdkClient.getInstance(apiData);
 ```
+>Note: baseUrl is not a required parameter and is not passed by default. It is only required if the API address changes
+
 ### Balance Query
 >Description: The protocol is used to get account balance
 ``` java
 String result = accountSdkClient.getbalanceV3();
 ```
-Request Parameters Description:  baseUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| baseUrl|Non-required parameter, not passed. By default, the system matching baseUrl is used |  No|String|
-
 
 Response parameter description:
 | parameters|    Description| type|
