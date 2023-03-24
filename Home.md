@@ -5,7 +5,7 @@
 - **[VOICE-SDK](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/VOICE-SDK)** : voice-related functional modules
 - **[OTP-SDK](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/OTP-SDK)** : opt-related functional modules
 - **[EMAIL-SDK](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/EMAIL-SDK)** : mail-related functional modules
-- **AIVOICE-SDK**: ai voice-related functional modules
+- **[AIVOICE-SDK](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/AIVOICE-SDK)**: ai voice-related functional modules
 
 >Acquisition method:
 Provide jar package download, which can be directly imported into your project Use [jar package download address (click here)](https://www.onbuka.cn/sms-api1)
