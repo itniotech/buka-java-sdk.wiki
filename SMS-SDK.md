@@ -5,9 +5,11 @@
 
 > Instantiate the key and secret obtained by the client using the platform
 ``` java
-ApiData apiData = new ApiData("youKey","youSecret");
+ApiData apiData = new ApiData("yourKey","yourSecret","baseUrl");
 SmsSdkClient smsSdkClient = SmsSdkClient.getInstance(apiData);
 ```
+>Note: baseUrl is not a required parameter and is not passed by default. It is only required if the API address changes
+
 
 ### Sending Messages
 >Description: The protocol is used to send SMS, supporting single number or multiple numbers, Support GET or POST, GET can support 100 numbers once, POST can support 1000 numbers once.
@@ -18,7 +20,7 @@ sendSmsDTO.setAppId("appId");
 sendSmsDTO.setNumbers("numbers");
 sendSmsDTO.setSenderId("senderId");
 sendSmsDTO.setContent("content");
-String result =  smsSdkClient.sendSmsV3(sendSmsDTO,apiUrl);
+String result =  smsSdkClient.sendSmsV3(sendSmsDTO);
 ```
 
 Request Parameters Description: SendSmsDTO
@@ -28,12 +30,6 @@ Request Parameters Description: SendSmsDTO
 | numbers|  Receiving number, multiple numbers should be separated with comma GET can support 100 numbers once, POST can support 1000 numbers once） |  Yes|String|
 | content|    SMS content，length should not be over the 1024 characters.(GET should use urlEncode） |Yes|String|
 | senderId|  Sender number（name） | No|String|
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
-
 
 
 Response parameter description:
@@ -76,7 +72,7 @@ Response Sample：
  ReportDTO reportDTO = new ReportDTO();
  reportDTO.setAppId("appId");
  reportDTO.setMsgIds("123,456");
- String result = smsSdkClient.getReport(reportDTO,apiUrl);
+ String result = smsSdkClient.getReport(reportDTO);
 ```
 
 Request Parameters Description: ReportDTO
@@ -84,13 +80,6 @@ Request Parameters Description: ReportDTO
 | :-------- | :--------:| :--: |:--: |
 | appId| App ID (SMS-SMS APP) |  Yes|String|
 | numbers|  Platform id returned by sendsms protocol response. multiple id should be separated with comma. 200 msgId query can be supported once |  Yes|String|
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
-
-
 
 
 Response parameter description:
@@ -143,7 +132,7 @@ ReportTimeDTO reportTimeDTO = new ReportTimeDTO();
 reportTimeDTO.setAppId("appId");
 reportTimeDTO.setStartTime("startTime");
 reportTimeDTO.setEndTime("endTime");
-String result = smsSdkClient.getSentRcd(reportTimeDTO,apiUrl);
+String result = smsSdkClient.getSentRcd(reportTimeDTO);
 ```
 
 Request Parameters Description: ReportTimeDTO
@@ -153,12 +142,6 @@ Request Parameters Description: ReportTimeDTO
 | startTime| Beginning time of query, ISO8601 standard time format UrlEncode(2021-02-12T00:00:00+08:00) |  Yes|String|
 | endTime| Ending time of query, ISO8601 standard time format UrlEncode(2021-02-12T23:59:59+08:00) |  Yes|String|
 | startIndex|The starting subscript of the query ( Max 50,000 results can be returned by one query as default. This function and be used for multiple queries when results over 50,000) | No（Default 0）|Int|
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
-
 
 
 Response parameter description:
@@ -213,7 +196,7 @@ contentSmsDTO.setOrderId("1");
 contentSmsDTO.setSenderId("123");
 contentSmsDTOList.add(contentSmsDTO);
 batchSendContentSmsDTO.setArray(contentSmsDTOList);
-String result =  smsSdkClient.batchSendSms(batchSendContentSmsDTO,apiUrl);
+String result =  smsSdkClient.batchSendSms(batchSendContentSmsDTO);
 ```
 
 Request Parameters Description:  BatchSendContentSmsDTO
@@ -225,12 +208,6 @@ Request Parameters Description:  BatchSendContentSmsDTO
 | content|SMS content, length should not be over the 1024 characters.(GET should use urlEncode) | Yes|String|
 | senderId|sender number(name) | No|String|
 | orderId|customer id | No|String|
-
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 
@@ -292,7 +269,7 @@ RecordMoInfoDTO recordMoInfoDTO = new RecordMoInfoDTO();
 recordMoInfoDTO.setStrTime("satrtTime");
 recordMoInfoDTO.setEndTime("endTime");
 recordMoDTO.setParams(recordMoInfoDTO);
-String result = smsSdkClient.recordMo(recordMoDTO,apiUrl);
+String result = smsSdkClient.recordMo(recordMoDTO);
 ```
 
 Request Parameters Description:  RecordMoDTO
@@ -304,13 +281,6 @@ Request Parameters Description:  RecordMoDTO
 | params|Parameters on each page | Yes|JSONObject|
 | strTime|Starting time of inquiry ISO8601 standard time format 2022-08-01T00:00:00+08:00 | Yes|String|
 | endTime|Ending time of inquiry ISO8601 standard time format 2022-08-31T00:00:00+08:00| Yes|String|
-
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
-
 
 
 
