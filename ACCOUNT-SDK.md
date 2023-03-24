@@ -6,18 +6,18 @@
 
 > Instantiate the key and secret obtained by the client using the platform
 ``` java
-ApiData apiData = new ApiData("youKey","youSecret");
-AccountSdkClient accountSdkClient = AccountSdkClient.getInstance(apiData,apiUrl);
+ApiData apiData = new ApiData("youKey","youSecret","baseUrl");
+AccountSdkClient accountSdkClient = AccountSdkClient.getInstance(apiData);
 ```
 ### Balance Query
 >Description: The protocol is used to get account balance
 ``` java
-String result = accountSdkClient.getbalanceV3(apiUrl);
+String result = accountSdkClient.getbalanceV3();
 ```
-Request Parameters Description:  apiUrl
+Request Parameters Description:  baseUrl
 | parameters|    Description|Required| type|
 | :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
+| baseUrl|Non-required parameter, not passed. By default, the system matching baseUrl is used |  No|String|
 
 
 Response parameter description:
