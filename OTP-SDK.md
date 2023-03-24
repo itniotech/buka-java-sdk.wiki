@@ -503,13 +503,13 @@ Response Sample：
 >Description: Obtain the details of the specified verification code template through the API.
 
 ``` java
-String templateId = "templateId";
+int templateId = 123;
 String result = otpSdkClient.templateDetails(templateId,apiUrl);
 ```
 Request Parameters Description:  templateId
 | parameters|    Description|Required| type|
 | :-------- | :--------:| :--: |:--: |
-| templateId|Template id |  Yes|String|
+| templateId|Template id |  Int|String|
 
 Request Parameters Description:  apiUrl
 | parameters|    Description|Required| type|
