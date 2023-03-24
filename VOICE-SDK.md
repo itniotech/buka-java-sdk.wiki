@@ -5,9 +5,11 @@
 
 > Instantiate the key and secret obtained by the client using the platform
 ``` java
-ApiData apiData = new ApiData("key","secret");
+ApiData apiData = new ApiData("key","secret","baseUrl");
 VoiceSdkClient voiceSdkClient = VoiceSdkClient.getInstance(apiData);
 ```
+>Note: baseUrl is not a required parameter and is not passed by default. It is only required if the API address changes
+
 ### Create Phone
 >Description: Create phones by batch.
 ``` java
@@ -17,7 +19,7 @@ sipDTO.setPhoneName("sip");
 sipDTO.setQuantity(1);
 sipDTO.setDisplayNum("7777777");
 sipDTO.setGroupName("sipGroup");
-String result =  voiceSdkClient.sipAdd(sipDTO,apiUrl);
+String result =  voiceSdkClient.sipAdd(sipDTO);
 ```
 Request Parameters Description:  SipDTO 
 | parameters|    Description|Required| type|
@@ -27,12 +29,6 @@ Request Parameters Description:  SipDTO
 | phoneName| Phone name: 4-32 characters, no repetition is allowed under the same application.|  Yes|String|
 | quantity| Number of phones, interval: 1-50 |  Yes|Int|
 | displayNum|Display number, 7-13 digits | Yes|String|
-
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -65,7 +61,7 @@ params.put("appId","appId");
 sipQueryDTO.setParams(params);
 sipQueryDTO.setCurrent(1);
 sipQueryDTO.setSize(1);
-String result =  voiceSdkClient.sipQuery(sipQueryDTO,apiUrl);
+String result =  voiceSdkClient.sipQuery(sipQueryDTO);
 ```
 Request Parameters Description:  QueryDTO 
 | parameters|    Description|Required| type|
@@ -74,13 +70,6 @@ Request Parameters Description:  QueryDTO
 | size|Number displayed on each page: 1-100|  Yes|Int|
 | params| Parameters on each page|  Yes|Map|
 | &nbsp;&nbsp;appId| Audio application ID |  Yes|String|
-
-
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -133,19 +122,13 @@ Response Sample：
 SipResetDTO sipResetDTO = new SipResetDTO();
 sipResetDTO.setAppId("appId");
 sipResetDTO.setAccount("account");
-String result =  voiceSdkClient.sipReset(sipResetDTO,apiUrl);
+String result =  voiceSdkClient.sipReset(sipResetDTO);
 ```
 Request Parameters Description:  SipResetDTO 
 | parameters|    Description|Required| type|
 | :-------- | :--------:| :--: |:--: |
 | account|Phone account: 4-32 characters| Yes|String|
 | appId| Audio application ID |  Yes|String|
-
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -180,19 +163,13 @@ Response Sample：
 FileUploadDTO fileUploadDTO = new FileUploadDTO();
 fileUploadDTO.setFileName("fineName");
 fileUploadDTO.setFile("file");
-String result =  voiceSdkClient.fileUpload(fileUploadDTO,apiUrl);
+String result =  voiceSdkClient.fileUpload(fileUploadDTO);
 ```
 Request Parameters Description:  FileUploadDTO 
 | parameters|    Description|Required| type|
 | :-------- | :--------:| :--: |:--: |
 | fileName|File name with suffix, 5-32 characters. Repetition of names is not allowed.| Yes|String|
 | file| File contents of base64 code (For base64 code conversion, please refer to the JAVA sample code at the very bottom of the program.) |  Yes|String|
-
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -221,7 +198,7 @@ Response Sample：
 QueryDTO queryDTO = new QueryDTO();
 queryDTO.setCurrent(1);
 queryDTO.setSize(10);
-String result = voiceSdkClient.fileQuery(queryDTO,apiUrl);
+String result = voiceSdkClient.fileQuery(queryDTO);
 ```
 Request Parameters Description:  QueryDTO 
 | parameters|    Description|Required| type|
@@ -229,11 +206,6 @@ Request Parameters Description:  QueryDTO
 | current|Current page number: 1-N| Yes|Int|
 | size| Number displayed on each page: 1-100 |Yes|Int|
 
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -285,7 +257,7 @@ sendGroupDTO.setFileId("fileId");
 sendGroupDTO.setAppId("appId");
 sendGroupDTO.setMaxDuration(12313155);
 sendGroupDTO.setLoopCount(1);
-String result =  voiceSdkClient.sendGroup(sendGroupDTO,apiUrl);
+String result =  voiceSdkClient.sendGroup(sendGroupDTO);
 ```
 Request Parameters Description:  SendGroupDTO 
 | parameters|    Description|Required| type|
@@ -296,12 +268,6 @@ Request Parameters Description:  SendGroupDTO
 | appId|Audio application ID| Yes|String|
 | maxDuration|Maximum call duration: It will be forced to hang up N seconds after being put through. 1-120 digits or null.| No|Int|
 | loopCount| Time of loop count: 1-3, by default: 1. Null is allowed. |No|Int|
-
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -353,7 +319,7 @@ sendCodeDTO.setAppId("appId");
 sendCodeDTO.setLanguage("EN");
 sendCodeDTO.setText("text");
 sendCodeDTO.setLoopCount(1);
-String result =  voiceSdkClient.sendCode(sendCodeDTO,apiUrl);
+String result =  voiceSdkClient.sendCode(sendCodeDTO);
 ```
 Request Parameters Description:  SendCodeDTO 
 | parameters|    Description|Required| type|
@@ -364,12 +330,6 @@ Request Parameters Description:  SendCodeDTO
 | text|The text contents should correspond to the language code(COMMA required between each verification code)| Yes|String|
 | appId|Audio application ID.| Yes|String|
 | loopCount| Time of loop count: 1-3, by default: 1. Null is allowed. |Yes|Int|
-
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -404,7 +364,7 @@ sendSipDTO.setAppId("appId");
 sendSipDTO.setAccount("account");
 sendSipDTO.setCallee("callee");
 sendSipDTO.setDisplayNum("1234567");
-String result =  voiceSdkClient.sendSip(sendSipDTO,apiUrl);
+String result =  voiceSdkClient.sendSip(sendSipDTO);
 ```
 Request Parameters Description:  SendSipDTO 
 | parameters|    Description|Required| type|
@@ -414,10 +374,6 @@ Request Parameters Description:  SendSipDTO
 | account|Phone account| Yes|String|
 | appId|Audio application ID.| Yes|String|
 
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 Response parameter description:
 | parameters|    Description| type|
@@ -443,17 +399,13 @@ Response Sample：
 >Description: Inquire the record information of a designated phone (for recent two months).
 ``` java
 String voiceId = "voiceId";
-String result =  voiceSdkClient.recordSip(voiceId,apiUrl);
+String result =  voiceSdkClient.recordSip(voiceId);
 ```
 Request Parameters Description:  
 | parameters|    Description|Required| type|
 | :-------- | :--------:| :--: |:--: |
 | voiceId|Exclusive recording ID| Yes|String|
 
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 Response parameter description:
 | parameters|    Description| type|
@@ -526,7 +478,7 @@ params.put("endTime","endTime");
 params.put("groupName","groupName");
 params.put("phoneName","phoneName");
 queryDTO.setParams(params);
-String result =  voiceSdkClient.recordSipQuery(queryDTO,apiUrl);
+String result =  voiceSdkClient.recordSipQuery(queryDTO);
 ```
 Request Parameters Description:  QueryDTO 
 | parameters|    Description|Required| type|
@@ -538,12 +490,6 @@ Request Parameters Description:  QueryDTO
 | &nbsp;&nbsp;endTime| Ending time of inquiry: ISO8601 standard time format 2022-01-31T00:00:00+08:00|Yes|String|
 | &nbsp;&nbsp;sipGroupName| Name of phone group, exact match|No|String|
 | &nbsp;&nbsp;phoneName| Phone name, exact match|No|String|
-
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -624,17 +570,13 @@ Response Sample：
 
 ``` java
 String voiceId = "voiceId";
-String result = voiceSdkClient.recordGroup(queryDTO,apiUrl);
+String result = voiceSdkClient.recordGroup(queryDTO);
 ```
 Request Parameters Description:  
 | parameters|    Description|Required| type|
 | :-------- | :--------:| :--: |:--: |
 | voiceId|Exclusive recording ID| Yes|String|
 
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 Response parameter description:
 | parameters|    Description| type|
@@ -705,7 +647,7 @@ Map params = new HashMap<>();
 params.put("strTime","strTime");
 params.put("endTime","endTime");
 queryDTO.setParams(params);
-String result =  voiceSdkClient.recordGroupQuery(queryDTO,apiUrl);
+String result =  voiceSdkClient.recordGroupQuery(queryDTO);
 ```
 Request Parameters Description:  QueryDTO 
 | parameters|    Description|Required| type|
@@ -718,10 +660,6 @@ Request Parameters Description:  QueryDTO
 | &nbsp;&nbsp;sipGroupName| Name of phone group, exact match|No|String|
 | &nbsp;&nbsp;phoneName| Phone name, exact match|No|String|
 
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 Response parameter description:
 | parameters|    Description| type|
