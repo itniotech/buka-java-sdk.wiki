@@ -286,8 +286,8 @@ Response Sample：
 ``` java
 RecordMoDTO recordMoDTO = new RecordMoDTO();
 recordMoDTO.setAppId("appId");
-recordMoDTO.setCurrent(1L);
-recordMoDTO.setSize(15L);
+recordMoDTO.setCurrent(1);
+recordMoDTO.setSize(15);
 RecordMoInfoDTO recordMoInfoDTO = new RecordMoInfoDTO();
 recordMoInfoDTO.setStrTime("satrtTime");
 recordMoInfoDTO.setEndTime("endTime");
