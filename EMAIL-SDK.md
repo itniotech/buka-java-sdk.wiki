@@ -5,9 +5,11 @@
 
 > Instantiate the key and secret obtained by the client using the platform
 ``` java
-ApiData apiData = new ApiData("youKey","youSecret");
+ApiData apiData = new ApiData("youKey","youSecret","baseUrl");
 EmailSdkClient emailSdkClient = EmailSdkClient.getInstance(apiData);
 ```
+>Note: baseUrl is not a required parameter and is not passed by default. It is only required if the API address changes
+
 ### Send Email
 >Description: You can send HTML or TEXT email via this API for trigger type email (CAPTCHA, transaction type).
 >
@@ -20,7 +22,7 @@ sendEmailDTO.setSubject("subject");
 sendEmailDTO.setTemplateID("tempId");
 sendEmailDTO.setTemplateData("tempData");
 sendEmailDTO.setAdFlag(1);
-String result = emailSdkClient.sendEmail(sendEmailDTO,apiUrl);
+String result = emailSdkClient.sendEmail(sendEmailDTO);
 ```
 Request Parameters Description:  sendEmailDTO
 | parameters|    Description|Required| type|
@@ -32,11 +34,6 @@ Request Parameters Description:  sendEmailDTO
 | templateID|Template IDs configured in the BUKA for review and approval |  Yes |String|
 | templateData|If there are variable parameters in the template, it is recommended to pass the value key-value when sending, For example, { "code":"1234" } |  No|String|
 | adFlag|Whether to add an ad tag. 0: Add no tag; 1: Add before the subject; 2: Add after the subject. |  No|String|
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -95,7 +92,7 @@ batchSendEmailDTO.setReceiverId("receiverId");
 batchSendEmailDTO.setSubject("subject");
 batchSendEmailDTO.setTemplateID("tempId");
 batchSendEmailDTO.setAdFlag(1);
-String result = emailSdkClient.batchSendEmail(batchSendEmailDTO,apiUrl);
+String result = emailSdkClient.batchSendEmail(batchSendEmailDTO);
 ```
 Request Parameters Description:  sendEmailDTO
 | parameters|    Description|Required| type|
@@ -108,10 +105,6 @@ Request Parameters Description:  sendEmailDTO
 | url|Callback URL |  Yes|String|
 | adFlag|Whether to add an ad tag. 0: Add no tag; 1: Add before the subject; 2: Add after the subject. |  No|String|
 
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
@@ -144,19 +137,13 @@ Response Sample：
 SendEmailRcdDTO sendEmailRcdDTO = new SendEmailRcdDTO();
 sendEmailRcdDTO.setAppId("appId");
 sendEmailRcdDTO.setEmailId("emailId");
-String result = emailSdkClient.getSendEmailRcd(sendEmailRcdDTO,apiUrl);
+String result = emailSdkClient.getSendEmailRcd(sendEmailRcdDTO);
 ```
 Request Parameters Description:  sendEmailDTO
 | parameters|    Description|Required| type|
 | :-------- | :--------:| :--: |:--: |
 | appId|Application id (mail-mail application) |  Yes |String|
 | emailId|sendEmail interface response returns the platform id, batchSendEmail interface platform callback ID, multiple separated by English commas. Maximum 200 emailIds for a single query|  Yes |String|
-
-
-Request Parameters Description:  apiUrl
-| parameters|    Description|Required| type|
-| :-------- | :--------:| :--: |:--: |
-| apiUrl|Non-required parameter, not passed. By default, the system matching apiUrl is used |  No|String|
 
 
 Response parameter description:
