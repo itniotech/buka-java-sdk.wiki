@@ -286,7 +286,7 @@ templateDTO.setCodeType(1);
 templateDTO.setLanguage("CN");
 templateDTO.setName("name");
 templateDTO.setMaxDuration(2);
-templateDTO.setText("text");
+templateDTO.setText("Template content, 1-256 characters, the template content must contain ##code##");
 templateDTO.setRepeatCnt(3);
 templateDTO.setSpeechRate(4);
 templateDTO.setSenderId("senderId");
