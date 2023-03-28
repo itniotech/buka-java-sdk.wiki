@@ -22,6 +22,7 @@ sendEmailDTO.setSubject("subject");
 sendEmailDTO.setTemplateID("tempId");
 sendEmailDTO.setTemplateData("tempData");
 sendEmailDTO.setAdFlag(1);
+sendEmailDTO.setLanguage("en");
 String result = emailSdkClient.sendEmail(sendEmailDTO);
 ```
 Request Parameters Description:  sendEmailDTO
@@ -33,8 +34,8 @@ Request Parameters Description:  sendEmailDTO
 | subject|Email subject, recommended to fill in, word limit (1~100 characters) |  Yes |String|
 | templateID|Template IDs configured in the BUKA for review and approval |  Yes |String|
 | templateData|If there are variable parameters in the template, it is recommended to pass the value key-value when sending, For example, { "code":"1234" } |  No|String|
-| adFlag|Whether to add an ad tag. 0: Add no tag; 1: Add before the subject; 2: Add after the subject. |  No|String|
-
+| adFlag|Whether to add an ad tag. 0: Add no tag; 1: Add before the subject; 2: Add after the subject. |  No|Int|
+| language|Language enumeration, if not passed, use the default template, such as: en, zh; |  No|String|
 
 Response parameter description:
 | parameters|    Description| type|
@@ -92,6 +93,8 @@ batchSendEmailDTO.setReceiverId("receiverId");
 batchSendEmailDTO.setSubject("subject");
 batchSendEmailDTO.setTemplateID("tempId");
 batchSendEmailDTO.setAdFlag(1);
+batchSendEmailDTO.setLanguage("en");
+batchSendEmailDTO.setTriggerID(123);
 String result = emailSdkClient.batchSendEmail(batchSendEmailDTO);
 ```
 Request Parameters Description:  sendEmailDTO
@@ -104,6 +107,8 @@ Request Parameters Description:  sendEmailDTO
 | templateID|Template IDs configured in the BUKA for review and approval |  Yes |String|
 | url|Callback URL |  Yes|String|
 | adFlag|Whether to add an ad tag. 0: Add no tag; 1: Add before the subject; 2: Add after the subject. |  No|String|
+| triggerID |Trigger ID |  No|Int|
+| language|Language enumeration, if not passed, use the default template, such as: en, zh; |  No|String|
 
 
 
@@ -184,6 +189,150 @@ Response Sample：
             "toAddress": "1234@163.com",
             "receiveTime": "",
             "status": "1"
+        }
+    ]
+}
+```
+
+<span style="float:right">[**TOP**](#email-sdk)</span>
+
+
+### Query the Template Information
+
+>Description:  Query the template information configured by the platform.
+
+``` java
+EmailTemplateDTO emailTemplateDTO = new EmailTemplateDTO();
+emailTemplateDTO.setAppId("appId");
+emailTemplateDTO.setTemplateName("templateName");
+emailTemplateDTO.setTemplateStatus(1);
+emailTemplateDTO.setLanguage("en");
+String result = emailSdkClient.getListEmailTemplates(emailTemplateDTO);
+```
+Request Parameters Description:  EmailTemplateDTO 
+| parameters|    Description|Required| type|
+| :-------- | :--------:| :--: |:--: |
+| appId|Application id (mail-mail application) |  Yes |String|
+| templateName|Fuzzy search for template name|  No|String|
+| templateStatus|Template status: 0-Approved, 1-Checking, 2-Not approved, 3-Draft|  No|Int|
+| language|Language enumeration, if not passed, use the default template, such as: en, zh; |  No|String|
+
+Response parameter description:
+| parameters|    Description| type|
+| :-------- | :--------:| :--: |
+| status| "0"means successful, others than 0 means failure, seeing [Email Status code](https://www.onbuka.com/sms-api1/#s2) description|  String   |
+| reason|   Failure reason description |  String|
+| templateContent| The following 5 array fields| Array|
+| &nbsp;&nbsp;templateID| Template ID| Int|
+| &nbsp;&nbsp;templateName|  Template name| String |
+| &nbsp;&nbsp;templateStatus|  Template status: 0-Approved, 1-Checking, 2-Not approved, 3-Draft| Int|
+| &nbsp;&nbsp;createTime|  Date created| String |
+| &nbsp;&nbsp;reviewReason|  Check reasons| String |
+
+
+Response Sample：
+``` json
+{
+    "status": "0",
+    "reason": "success",
+    "templateContent":[
+        {
+            "templateID":10001,
+            "templateName":"templateName",
+            "templateStatus":0,
+            "createTime":"2023-03-20 09:34:58",
+            "reviewReason":"Check failure reason"
+        }
+     ]
+}
+```
+
+<span style="float:right">[**TOP**](#email-sdk)</span>
+
+
+### Query the Recipient List Information
+
+>Description:  Query the recipient list information configured by the platform.
+
+``` java
+EmailReceiverDTO receiverDTO = new EmailReceiverDTO();
+receiverDTO.setAppId("appId");
+receiverDTO.setReceiversName("name");
+String result = emailSdkClient.getListReceivers(receiverDTO);
+```
+Request Parameters Description:  EmailReceiverDTO 
+| parameters|    Description|Required| type|
+| :-------- | :--------:| :--: |:--: |
+| appId|Application id (mail-mail application) |  Yes |String|
+| receiversName|Fuzzy search for recipient list name|  No|String|
+
+Response parameter description:
+| parameters|    Description| type|
+| :-------- | :--------:| :--: |
+| status| "0"means successful, others than 0 means failure, seeing [Email Status code](https://www.onbuka.com/sms-api1/#s2) description|  String   |
+| reason|   Failure reason description |  String|
+| receiverData| The following 5 array fields| Array|
+| &nbsp;&nbsp;receiverId| Recipient list ID| String|
+| &nbsp;&nbsp;receiversName|  Recipient list name| String |
+| &nbsp;&nbsp;count|Total number of recipient addresses| Int|
+| &nbsp;&nbsp;desc| Recipient list description. Note: This field may return null, indicating that no valid value was retrieved. |
+| &nbsp;&nbsp;createTime|  Date created| String |
+
+
+Response Sample：
+``` json
+{
+    "status":"0",
+    "reason":"success",
+    "templateContent":[
+        {
+            "receiverId":1000001,
+            "receiversName":"receiversName",
+            "count":0,
+            "createTime":"2023-03-20 09:34:58",
+            "desc":"receiverInformation"
+        }
+    ]
+}
+```
+
+<span style="float:right">[**TOP**](#email-sdk)</span>
+
+
+### Query the Sender Information
+
+>Description:  Query the sender information configured by the platform.
+``` java
+String appId = "appId";
+String result = emailSdkClient.getListEmailAddress(appId);
+```
+Request Parameters Description:  
+| parameters|    Description|Required| type|
+| :-------- | :--------:| :--: |:--: |
+| appId|Application id (mail-mail application) |  Yes |String|
+
+
+Response parameter description:
+| parameters|    Description| type|
+| :-------- | :--------:| :--: |
+| status| "0"means successful, others than 0 means failure, seeing [Email Status code](https://www.onbuka.com/sms-api1/#s2) description|  String   |
+| reason|   Failure reason description |  String|
+| senderData| The following array fields| Array|
+| &nbsp;&nbsp;sender| Sender address| String|
+| &nbsp;&nbsp;emailSenderName|  Sender alias. Note: This field may return null, indicating that no valid value was retrieved.| String |
+| &nbsp;&nbsp;createTime|  Date created| String |
+
+
+Response Sample：
+``` json
+{
+    "status":"0",
+    "reason":"success",
+    "senderData":[
+        {
+            "sender":"123@qq.com",
+            "createTime":"2023-03-20 09:34:58",
+            "emailSenderName":"SenderAlias"
         }
     ]
 }
