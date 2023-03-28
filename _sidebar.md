@@ -1,4 +1,4 @@
-## [BUKA-JAVA-SDK](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis)
+## [BUKA-JAVA-SDK](https://github.com/itniotech/buka-java-sdk/-/wikis)
 
 * [ACCOUNT-SDK](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/ACCOUNT-SDK)
     * [Balance Query](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/ACCOUNT-SDK#balance-query)
