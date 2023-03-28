@@ -22,6 +22,8 @@
     * [Inquire Phone Records By Batch](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/VOICE-SDK#inquire-phone-records-by-batch)
     * [Inquire Single Group Call or Verification Code Record](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/VOICE-SDK#inquire-single-group-call-or-verification-code-record)
     * [Inquire Group Call or Verification Code Records by Batch](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/VOICE-SDK#inquire-group-call-or-verification-code-records-by-batch)
+    
+
  * [OTP-SDK](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/OTP-SDK)
     * [Add Verification Code Application](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/OTP-SDK#add-verification-code-application)
     * [Update the Verification Code Application](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/OTP-SDK#update-the-verification-code-application)
@@ -41,11 +43,18 @@
     * [Custom Flow Number Query](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/OTP-SDK#custom-flow-number-query)
     * [Send Routine OTP](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/OTP-SDK#send-routine-otp)
     * [Backfill Rate Callback](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/OTP-SDK#backfill-rate-callback) 
+    
+
 * [EMAIL-SDK](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/EMAIL-SDK)
     * [Send Email](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/EMAIL-SDK#send-email)
     * [Batch Send Email](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/EMAIL-SDK#batch-send-email)    
-    * [Sending Results](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/EMAIL-SDK#sending-results)   
-       
+    * [Sending Results](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/EMAIL-SDK#sending-results)
+    * [Query the Template Information](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/EMAIL-SDK#query-the-template-information) 
+    * [Query the Recipient List Information](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/EMAIL-SDK#query-the-recipient-list-information)
+    * [Query the Sender Information](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/EMAIL-SDK#query-the-sender-information)  
+   
+
+    
 * [AIVOICE-SDK](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/AIVOICE-SDK)
     * [Query Script List](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/AIVOICE-SDK#query-script-list)
     * [Query the List of Available Outbound Lines](http://gitlab.skyline.com/skyline/buka/buka-sdk/java-sdk/-/wikis/AIVOICE-SDK#query-the-list-of-available-outbound-lines)
