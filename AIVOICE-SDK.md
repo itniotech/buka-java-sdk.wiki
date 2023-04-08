@@ -742,8 +742,8 @@ Request Parameters Description:  TaskQueryDTO
 | size|Number of displays per page, 1-100|  Yes |Int|
 | params|Query parameters|  Yes|Object|
 | &nbsp;&nbsp;appId|Application id|  Yes |String|
-| &nbsp;&nbsp;startTime|Query start time, ISO8601 standard time format: 2022-01-01T00:00:00+08:00|  Yes |String|
-| &nbsp;&nbsp;endTime|Query start time, ISO8601 standard time format: 2022-01-31T00:00:00+08:00|  Yes |String|
+| &nbsp;&nbsp;startTime|Query start time, ISO8601 standard time format: 2022-01-01 00:00:00|  Yes |String|
+| &nbsp;&nbsp;endTime|Query start time, ISO8601 standard time format: 2022-01-31 00:00:00|  Yes |String|
 
 
 Response parameter description:
