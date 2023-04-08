@@ -92,6 +92,7 @@ batchSendEmailDTO.setFromEmailAddress("fromEmailAddress");
 batchSendEmailDTO.setReceiverId("receiverId");
 batchSendEmailDTO.setSubject("subject");
 batchSendEmailDTO.setTemplateID("tempId");
+batchSendEmailDTO.setUrl("backUrl");
 batchSendEmailDTO.setAdFlag(1);
 batchSendEmailDTO.setLanguage("en");
 batchSendEmailDTO.setTriggerID(123);
