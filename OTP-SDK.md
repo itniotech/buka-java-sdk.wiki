@@ -803,7 +803,7 @@ verifications.channel=call response example:
 
 ``` java
 TaskFlowDTO taskFlowDTO = new TaskFlowDTO();
-List<FlowDTO> flowDTOList = new ArrayList<>();
+List<FlowDTO> flow = new ArrayList<>();
 taskFlowDTO.setName("test task flow");
 
 FlowDTO flowDTO = new FlowDTO();
@@ -811,15 +811,15 @@ flowDTO.setStatus(1);
 flowDTO.setChannelCut(1);
 flowDTO.setChannel("channel");
 flowDTO.setWaitingTime(123456789);
-flowDTOList.add(flowDTO);
+flow.add(flowDTO);
 
 FlowDTO flowDTO1 = new FlowDTO();
 flowDTO1.setStatus(1);
 flowDTO1.setChannelCut(1);
 flowDTO1.setChannel("channel");
 flowDTO1.setWaitingTime(123456789);
-flowDTOList.add(flowDTO1);
-taskFlowDTO.setFlowDTOList(flowDTOList);
+flow.add(flowDTO1);
+taskFlowDTO.setFlow(flowDTOList);
 String result = otpSdkClient.flowAdd(taskFlowDTO);
 ```
 Request Parameters Description:  TaskFlowDTO 
@@ -879,7 +879,7 @@ Response Sample：
 
 ``` java
 TaskFlowDTO taskFlowDTO = new TaskFlowDTO();
-List<FlowDTO> flowDTOList = new ArrayList<>();
+List<FlowDTO> flow = new ArrayList<>();
 taskFlowDTO.setFlowId("flowId");
 taskFlowDTO.setName("test task flow");
 
@@ -888,15 +888,15 @@ flowDTO.setStatus(1);
 flowDTO.setChannelCut(1);
 flowDTO.setChannel("channel");
 flowDTO.setWaitingTime(123456789);
-flowDTOList.add(flowDTO);
+flow.add(flowDTO);
 
 FlowDTO flowDTO1 = new FlowDTO();
 flowDTO1.setStatus(1);
 flowDTO1.setChannelCut(1);
 flowDTO1.setChannel("channel");
 flowDTO1.setWaitingTime(123456789);
-flowDTOList.add(flowDTO1);
-taskFlowDTO.setFlowDTOList(flowDTOList);
+flow.add(flowDTO1);
+taskFlowDTO.setFlow(flowDTOList);
 String result = otpSdkClient.flowUpdate(taskFlowDTO);
 ```
 Request Parameters Description:  TaskFlowDTO 
