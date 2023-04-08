@@ -162,7 +162,7 @@ Request Parameters Description:  OutboundTaskDTO
 | robotCount|AI concurrency used by tasks|No|Int|
 | jobPhoneNumberId|Line ID|Yes|Int|
 | inactiveTimeList|Inactive time period, such as:[{"startTime":"12:00", "endTime":"13:00"}, {"startTime":"14:00", "endTime":"15:00"}, {"startTime":"16:00", "endTime":"17:00"}]|No|inactiveTimeDTOArrayList|
-| inactiveDateList|Inactive dial date, such as:[{"startDate":"2022-02-05","endDate":"2022-02-07"}, {"startDate":"2022-02-08","endDate":"2022-02-09"}, {"startDate":"2022-02-10","endDate":"2022-02-11"}]|No|inactiveDateDTOArrayList |
+| inactiveDateList|Inactive dial date, such as:[{"startDate":"2022-02-05","endDate":"2022-02-07"}, {"startDate":"2022-02-08","endDate":"2022-02-09"}, {"startDate":"2022-02-10","endDate":"2022-02-11"}]|Yes|inactiveDateDTOArrayList |
 | daysOfWeek|Days of Week, such as ["MONDAY","TUESDAY"]|No|Array|
 | redial|Whether to redial|Yes|Boolean|
 | redialCondition|Redial rules. This parameter is used to set automatic redial and specify automatic redial conditions. Only customers meeting this condition will perform automatic redial. Redial conditions can be divided into:( CALL_LOSS, "Call Loss Customer" ),( NO_ANSWER, "No Answer" ),( BUSY, "Busy Line" ),( REFUSED, "Rejected" ),( POWER_OFF, "Shutdown" ),( OUT_OF_SERVICE, "Shutdown" ),( CAN_NOT_CONNECT, "Cannot Connect" ),( FROM_PHONE_ERROR, "Caller Arrears" ),( SYSTEM_ERROR, "outbound call failed" ),( VACANT_NUMBER, "empty number" )For example: ["CALL_LOSS", "NO_ANSWER"]|No|Array|
