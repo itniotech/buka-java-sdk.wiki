@@ -161,15 +161,15 @@ Response Sample：
 
 ``` java
 FileUploadDTO fileUploadDTO = new FileUploadDTO();
-fileUploadDTO.setFileName("fineName");
-fileUploadDTO.setFile("file");
+fileUploadDTO.setFileName("test.mp3");
+fileUploadDTO.setOriginalFile(new File("D:\\11582.mp3"));
 String result =  voiceSdkClient.fileUpload(fileUploadDTO);
 ```
 Request Parameters Description:  FileUploadDTO 
 | parameters|    Description|Required| type|
 | :-------- | :--------:| :--: |:--: |
 | fileName|File name with suffix, 5-32 characters. Repetition of names is not allowed.| Yes|String|
-| file| File contents of base64 code (For base64 code conversion, please refer to the JAVA sample code at the very bottom of the program.) |  Yes|String|
+| originalFile| upload File |  Yes|File |
 
 
 Response parameter description:
