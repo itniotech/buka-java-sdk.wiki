@@ -606,6 +606,7 @@ Request Parameters Description:  TaskQueryDTO
 | size|Number of displays per page, 1-100|  Yes |Int|
 | params|Query parameters|  Yes|Object|
 | &nbsp;&nbsp;appId|Application id|  Yes |String|
+| &nbsp;&nbsp;jobId|Task id|  Yes |String|
 | &nbsp;&nbsp;taskStatus|Task status: CAN_NOT_START(task can not start), CAN_START(task can start), IN_PROCESS(task is starting)|  No |String|
 
 
