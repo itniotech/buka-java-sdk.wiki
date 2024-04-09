@@ -3,7 +3,6 @@
 - **[ACCOUNT-SDK](https://github.com/itniotech/buka-java-sdk/wiki/ACCOUNT-SDK)**  : user information-related functional modules
 - **[SMS-SDK](https://github.com/itniotech/buka-java-sdk/wiki/SMS-SDK)** : sms-related functional modules
 - **[VOICE-SDK](https://github.com/itniotech/buka-java-sdk/wiki/VOICE-SDK)** : voice-related functional modules
-- **[OTP-SDK](https://github.com/itniotech/buka-java-sdk/wiki/OTP-SDK)** : opt-related functional modules
 - **[EMAIL-SDK](https://github.com/itniotech/buka-java-sdk/wiki/EMAIL-SDK)** : mail-related functional modules
 - **[AIVOICE-SDK](https://github.com/itniotech/buka-java-sdk/wiki/AIVOICE-SDK)**: ai voice-related functional modules
 
