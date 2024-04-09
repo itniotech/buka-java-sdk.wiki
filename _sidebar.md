@@ -22,28 +22,7 @@
     * [Inquire Phone Records By Batch](https://github.com/itniotech/buka-java-sdk/wiki/VOICE-SDK#inquire-phone-records-by-batch)
     * [Inquire Single Group Call or Verification Code Record](https://github.com/itniotech/buka-java-sdk/wiki/VOICE-SDK#inquire-single-group-call-or-verification-code-record)
     * [Inquire Group Call or Verification Code Records by Batch](https://github.com/itniotech/buka-java-sdk/wiki/VOICE-SDK#inquire-group-call-or-verification-code-records-by-batch)
-    
-
- * [OTP-SDK](https://github.com/itniotech/buka-java-sdk/wiki/OTP-SDK)
-    * [Add Verification Code Application](https://github.com/itniotech/buka-java-sdk/wiki/OTP-SDK#add-verification-code-application)
-    * [Update the Verification Code Application](https://github.com/itniotech/buka-java-sdk/wiki/OTP-SDK#update-the-verification-code-application)
-    * [Details of Verification Code Application](https://github.com/itniotech/buka-java-sdk/wiki/OTP-SDK#details-of-verification-code-application)
-    * [Add Verification Code Template](https://github.com/itniotech/buka-java-sdk/wiki/OTP-SDK#add-verification-code-template)
-    * [Update Verification Code Template](https://github.com/itniotech/buka-java-sdk/wiki/OTP-SDK#update-verification-code-template)
-    * [Query Verification Code Template Collection](https://github.com/itniotech/buka-java-sdk/wiki/OTP-SDK#query-verification-code-template-collection)
-    * [Query the Details of a Single Verification Code Template](https://github.com/itniotech/buka-java-sdk/wiki/OTP-SDK#query-the-details-of-a-single-verification-code-template)
-    * [Send the Verification Code](https://github.com/itniotech/buka-java-sdk/wiki/OTP-SDK#send-the-verification-code)
-    * [Resend Verification Code](https://github.com/itniotech/buka-java-sdk/wiki/OTP-SDK#resend-verification-code)
-    * [Check Verification Code](https://github.com/itniotech/buka-java-sdk/wiki/OTP-SDK#check-verification-code)
-    * [Details of Verification Code Record](https://github.com/itniotech/buka-java-sdk/wiki/OTP-SDK#details-of-verification-code-record)
-    * [New Task Flow](https://github.com/itniotech/buka-java-sdk/wiki/OTP-SDK#new-task-flow)
-    * [Update Task Flow](https://github.com/itniotech/buka-java-sdk/wiki/OTP-SDK#update-task-flow)
-    * [Query a Single Task Stream](https://github.com/itniotech/buka-java-sdk/wiki/OTP-SDK#query-a-single-task-stream)
-    * [Query All Task Flow](https://github.com/itniotech/buka-java-sdk/wiki/OTP-SDK#query-all-task-flow)
-    * [Custom Flow Number Query](https://github.com/itniotech/buka-java-sdk/wiki/OTP-SDK#custom-flow-number-query)
-    * [Send Routine OTP](https://github.com/itniotech/buka-java-sdk/wiki/OTP-SDK#send-routine-otp)
-    * [Backfill Rate Callback](https://github.com/itniotech/buka-java-sdk/wiki/OTP-SDK#backfill-rate-callback) 
-    
+      
 
 * [EMAIL-SDK](https://github.com/itniotech/buka-java-sdk/wiki/EMAIL-SDK)
     * [Send Email](https://github.com/itniotech/buka-java-sdk/wiki/EMAIL-SDK#send-email)
